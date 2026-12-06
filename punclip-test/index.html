@@ -16,8 +16,8 @@
   <link rel="preload" href="./fonts/NotoSansThai-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <title>PunClip · ปั้นคลิป</title>
   <meta name="description" content="PunClip — เปลี่ยนคลิปดิบเป็นคลิปสั้นในสไตล์คุณ ตัดช่วงเงียบ ใส่ซับไทย พร้อม 5 สไตล์" />
-  <script type="module" crossorigin src="./assets/index-B6PWwYCb.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-bgQrHPlQ.css">
+  <script type="module" crossorigin src="./assets/index-DVhqKv0x.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Do-yQUro.css">
 </head>
 <body>
   <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -31,6 +31,9 @@
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-install" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7.5v7m-3-3 3 3 3-3M10.5 18.5h3"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/></symbol>
+    <symbol id="i-plus-square" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></symbol>
     <symbol id="i-style-sales" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
     <symbol id="i-style-vlog" viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="10" rx="2.5"/><path d="m16 11 5-3v8l-5-3"/></symbol>
     <symbol id="i-style-story" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5Z"/><path d="M12 6.5v13"/></symbol>
@@ -43,6 +46,7 @@
       <div class="brand"><img src="./brand.svg" width="40" height="40" alt="" /><div><h1 class="brand-name">PunClip<span class="brand-dot" aria-hidden="true">.</span></h1><span class="brand-tag">สตูดิโอคลิปสั้นของคุณ</span></div></div>
       <div class="top-actions">
         <span class="local-badge"><span class="status-dot"></span>ตัดต่อในเครื่อง</span>
+        <button id="installApp" class="connection-btn install-btn" type="button" aria-label="ติดตั้ง PunClip ไว้บนหน้าจอหลัก" hidden><svg class="icon" aria-hidden="true"><use href="#i-install"/></svg><span>ติดตั้ง<span class="install-long">แอป</span></span></button>
         <button id="openSettings" class="connection-btn" aria-label="เชื่อมต่อ AI — ตั้งค่า Gemini API key"><svg class="icon" aria-hidden="true"><use href="#i-tune"/></svg><span id="connectionLabel">เชื่อมต่อ AI</span><span class="connection-dot" aria-hidden="true"></span></button>
         <button id="desktopGo" class="go desktop-go" type="button" aria-describedby="goHint" data-start-edit disabled>
           <svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>
@@ -189,6 +193,19 @@
       <p id="aiVoiceStatus" class="hint" role="status" aria-live="polite"></p>
       <audio id="aiVoicePreview" controls preload="none" aria-label="ตัวอย่างเสียงพากย์ AI" hidden></audio>
       <button value="save" class="big-btn">บันทึกการตั้งค่า<svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></button>
+    </form>
+  </dialog>
+  <dialog id="installHelp" aria-labelledby="installTitle">
+    <form method="dialog">
+      <div class="dialog-heading"><span class="dialog-icon"><svg class="icon" aria-hidden="true"><use href="#i-install"/></svg></span><button value="cancel" class="dialog-close" aria-label="ปิด"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <p class="overline">ใช้เหมือนแอป</p><h2 id="installTitle">ติดตั้ง PunClip</h2><p class="dialog-description">เพิ่มไว้บนหน้าจอโฮม เปิดได้ทันที เต็มจอ ไม่มีแถบเบราว์เซอร์</p>
+      <ol class="install-steps">
+        <li><span class="install-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></span><span>กดปุ่ม <b>แชร์</b> ในแถบของ Safari</span></li>
+        <li><span class="install-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-plus-square"/></svg></span><span>เลื่อนลงแล้วเลือก <b>เพิ่มไปยังหน้าจอโฮม</b></span></li>
+        <li><span class="install-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>กด <b>เพิ่ม</b> แล้วเปิด PunClip จากไอคอนบนหน้าจอ</span></li>
+      </ol>
+      <p class="hint">เปิดจากไอคอนครั้งแรก ต้องใส่ Gemini key อีกครั้ง (iPhone แยกข้อมูลของแอปบนหน้าจอโฮมจาก Safari)</p>
+      <button value="ok" class="big-btn">เข้าใจแล้ว<svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></button>
     </form>
   </dialog>
 </body>
